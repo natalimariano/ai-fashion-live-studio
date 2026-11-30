@@ -1,0 +1,47 @@
+# Configuração de motores do AI Fashion Live Studio.
+# Copie para config.toml e ajuste. Chaves de API vão em variáveis de ambiente
+# (FAL_KEY, ELEVENLABS_API_KEY), nunca neste arquivo.
+
+profile = "realismo_prioritario"   # padrão; "rascunho" para prévias rápidas
+
+[engines.tts]
+name = "elevenlabs"
+voice_id = "COLOQUE_O_ID_DE_UMA_VOZ_PT_BR"
+model_id = "eleven_v3"              # avalie também o Eleven v4
+# Alternativas: name = "local-file", folder = "narracao/"  (narração gravada: 000.wav, 001.wav…)
+#               name = "local-silence"                      (só para revisar ritmo)
+
+[engines.ambience]
+name = "local-room-tone"
+# recording = "midia/ambiente_loja.wav"   # recomendado: 1–2 min do ambiente real da loja
+level_db = -38
+
+# Image-to-video a partir de foto REAL (ex.: Kling 3.0 via fal).
+# Confira model_id e nomes de campos na documentação do fal antes de usar.
+[engines.video]
+name = "fal-video"
+model_id = "fal-ai/kling-video/v3/pro/image-to-video"
+[engines.video.fields]
+image = "image_url"
+prompt = "prompt"
+negative_prompt = "negative_prompt"
+duration = "duration"
+aspect_ratio = "aspect_ratio"
+[engines.video.extra]
+_allowed_durations = [5, 10]
+
+# Apresentadora falando, corpo inteiro (ex.: OmniHuman via fal).
+[engines.talking]
+name = "fal-talking"
+model_id = "fal-ai/bytedance/omnihuman"
+[engines.talking.fields]
+image = "image_url"
+audio = "audio_url"
+
+# Lip sync sobre vídeo real (ex.: Sync via fal).
+[engines.lipsync]
+name = "fal-lipsync"
+model_id = "fal-ai/sync-lipsync"
+[engines.lipsync.fields]
+video = "video_url"
+audio = "audio_url"
