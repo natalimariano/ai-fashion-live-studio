@@ -40,7 +40,7 @@ class Studio:
         cfg = tomllib.loads(Path(config).read_text(encoding="utf-8")) if config else {}
         project = load_project(manifest)
         prof = get_profile(profile or cfg.get("profile"), landscape=project.landscape)
-        engines = build_engines(cfg.get("engines"))
+        engines = build_engines(_resolve_paths(cfg.get("engines"), project.root))
         work = Path(workdir) if workdir else project.root / "saida"
         work.mkdir(parents=True, exist_ok=True)
         return cls(project, prof, engines, work)
@@ -127,3 +127,20 @@ class Studio:
         report = self.inspect(plan, final)
         plan.save(self.workdir / "plano.json")
         return final, report
+
+
+PATH_OPTIONS = ("folder", "model", "recording")
+
+
+def _resolve_paths(engines_cfg: dict | None, root: Path) -> dict | None:
+    """Caminhos relativos na configuração (narração, voz, ambiente) partem da pasta do projeto."""
+    if not engines_cfg:
+        return engines_cfg
+    out = {}
+    for role, spec in engines_cfg.items():
+        spec = dict(spec)
+        for key in PATH_OPTIONS:
+            if isinstance(spec.get(key), str) and spec[key] and not Path(spec[key]).expanduser().is_absolute():
+                spec[key] = str(root / spec[key])
+        out[role] = spec
+    return out

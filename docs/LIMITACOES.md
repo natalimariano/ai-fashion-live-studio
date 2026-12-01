@@ -17,9 +17,13 @@ Este documento registra, sem maquiagem, o que o sistema ainda **não** faz, por 
 `engines/fal.py` e `engines/elevenlabs.py` seguem as APIs públicas (fila do fal.ai; endpoint de TTS do ElevenLabs), mas **não foram executados contra os serviços** neste ambiente (sem credenciais). Antes de produzir:
 
 1. Defina `FAL_KEY` e `ELEVENLABS_API_KEY`.
-2. Confira na documentação do fal o `model_id` atual e os nomes dos campos de entrada de cada modelo, e ajuste `fields` em `config.example.toml`.
+2. Confira na documentação do fal o `model_id` atual e os nomes dos campos de entrada de cada modelo, e ajuste `fields` em `config.pago.toml`.
 3. Imagens e áudios vão como *data URI*. Vídeos grandes (lip sync sobre vídeo real) devem ir pelo armazenamento do fal, ainda não implementado (`to_data_uri` tem o ponto de troca).
 4. Faça uma geração de teste de cada motor e revise o resultado.
+
+## 2b. Voz gratuita Piper
+
+O motor `piper` foi implementado sobre a API do pacote `piper-tts` e está coberto por testes de configuração, mas a síntese com uma voz pt-BR real não foi executada neste ambiente (o download das vozes estava bloqueado pela rede). Rode um teste curto na sua máquina antes de produzir.
 
 ## 3. Verificações de qualidade que dependem de modelos dedicados
 

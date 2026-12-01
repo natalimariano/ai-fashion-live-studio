@@ -80,6 +80,19 @@ O software reaproveita segmentos já aprovados entre lives (biblioteca de segmen
 4. **Motor local (ffmpeg)** sempre disponível: usa o material original com câmera virtual sutil. Garante que o sistema funciona sem chaves de API e serve de fallback.
 5. **Nada de Sora** (descontinuado) e nada de SadTalker/Wav2Lip (qualidade insuficiente).
 
+## 8. Caminho gratuito
+
+O modo padrão do projeto é gratuito (`config.gratuito.toml`):
+
+| Parte | Opção gratuita | Observação |
+|---|---|---|
+| Vídeo | Material real gravado na loja + câmera virtual local (ffmpeg) | O realismo vem do material; exige mais gravação (~8 min de vídeo variado por hora de live). |
+| Voz | Narração gravada por uma pessoa | O mais natural possível, custo zero. |
+| Voz sintética | **Piper** (código aberto, MIT, roda em CPU, vozes pt-BR como `pt_BR-faber-medium`) | Boa para narração, menos expressiva que vozes comerciais. |
+| Ambiente | Gravação do som da loja no celular | Ou *room tone* gerado localmente. |
+
+**Geração de vídeo gratuita** (Wan2.2-S2V, InfiniteTalk e outros da seção 4) é possível, mas exige placa de vídeo com muita memória. Cotas gratuitas de GPU em nuvem (como as de notebooks gratuitos) costumam ser curtas e instáveis para gerar uma hora de vídeo, por isso esse caminho não está no modo padrão; a arquitetura aceita um adaptador para um servidor próprio quando houver GPU disponível.
+
 ## Fontes
 
 - [fal.ai — 10 Best Image-to-Video APIs in 2026](https://fal.ai/learn/tools/best-image-to-video-apis-2026)

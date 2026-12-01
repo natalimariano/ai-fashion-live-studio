@@ -1,0 +1,31 @@
+# Configuração 100% GRATUITA do AI Fashion Live Studio.
+# Nenhuma chave de API, nenhum serviço pago: tudo roda no seu computador.
+#
+# Como o realismo vem do material real, este modo pede mais gravação:
+# para uma hora de live, uns 8 minutos de vídeo variado da modelo com a peça
+# (frente, perfil, girando, caminhando, mostrando detalhes) + closes do tecido
+# + 5 segundos do cenário vazio.
+
+profile = "realismo_prioritario"
+
+# VOZ — escolha UMA das opções:
+# 1) Narração gravada por uma pessoa (mais natural; recomendada).
+#    Grave um arquivo por fala do roteiro: narracao/000.wav, 001.wav, 002.wav…
+[engines.tts]
+name = "local-file"
+folder = "narracao"
+
+# 2) Voz sintética gratuita e offline (Piper). Descomente e comente a opção 1.
+#    pip install piper-tts && python -m piper.download_voices pt_BR-faber-medium
+# [engines.tts]
+# name = "piper"
+# model = "pt_BR-faber-medium.onnx"
+
+# AMBIENTE — recomendado: grave 1–2 min do som da loja vazia (celular serve).
+[engines.ambience]
+name = "local-room-tone"
+# recording = "midia/ambiente_loja.wav"
+level_db = -38
+
+# Sem motores de geração por IA (video / talking / lipsync): todos pagos ou
+# exigem placa de vídeo. O sistema usa só o material real, com câmera virtual.

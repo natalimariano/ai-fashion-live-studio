@@ -1,5 +1,6 @@
 # Configuração de motores do AI Fashion Live Studio.
-# Copie para config.toml e ajuste. Chaves de API vão em variáveis de ambiente
+# OPCIONAL — motores PAGOS (mais geração por IA, menos gravação).
+# Para usar sem custo, veja config.gratuito.toml. Chaves de API vão em variáveis de ambiente
 # (FAL_KEY, ELEVENLABS_API_KEY), nunca neste arquivo.
 
 profile = "realismo_prioritario"   # padrão; "rascunho" para prévias rápidas

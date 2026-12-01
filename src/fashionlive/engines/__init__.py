@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from . import elevenlabs, fal, local  # noqa: F401  (registro)
+from . import elevenlabs, fal, local, piper_tts  # noqa: F401  (registro)
 from .base import (AmbienceEngine, EngineUnavailable, LipSyncEngine, TalkingEngine, TTSEngine,
                    VideoEngine, VideoRequest, create)
 

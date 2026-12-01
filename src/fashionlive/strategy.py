@@ -89,8 +89,8 @@ def assess(project: Project, profile: RenderProfile, *, generative_available: bo
         warnings.append(
             f"Material original cobre ~{coverage:.0%} da duração sem repetição perceptível "
             f"({video_seconds:.0f} s de vídeo). Sem motor generativo configurado, o restante "
-            "terá repetição visível. Configure um motor de geração (ex.: fal-video/Kling) "
-            "ou grave mais material."
+            "terá repetição visível. Caminho gratuito: grave mais material real. "
+            "Caminho pago: configure um motor de geração (ex.: fal-video/Kling)."
         )
         needed = project.target_duration * 0.8 / uses
         if video_seconds < needed:

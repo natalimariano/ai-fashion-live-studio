@@ -87,7 +87,7 @@ class LipSyncEngine(Protocol):    sync(video, audio, out) -> VideoResult
 class AmbienceEngine(Protocol):   ambience(duration, out) -> AudioResult
 ```
 
-`build_engines()` instancia os motores a partir de uma configuração (`config.example.toml`). Motor remoto sem credencial não derruba o sistema: cai para o local e a estratégia se ajusta, com aviso. Trocar Kling por Veo é trocar o `model_id`; trocar fal por um servidor próprio com InfiniteTalk é escrever um adaptador novo de ~50 linhas. Nada no planejador, montador ou QA muda.
+`build_engines()` instancia os motores a partir de uma configuração (`config.gratuito.toml` ou `config.pago.toml`). Motor remoto sem credencial não derruba o sistema: cai para o local e a estratégia se ajusta, com aviso. Trocar Kling por Veo é trocar o `model_id`; trocar fal por um servidor próprio com InfiniteTalk é escrever um adaptador novo de ~50 linhas. Nada no planejador, montador ou QA muda.
 
 Motores incluídos:
 
